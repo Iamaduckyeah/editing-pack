@@ -6,15 +6,15 @@
   <title>VISIONS // #1 Free Editing Pack</title>
   <style>
     :root {
-      --bg-primary: #070709;
-      --bg-secondary: #0f0f14;
-      --bg-card: #13131a;
-      --border-color: #22222e;
+      --bg-primary: #050507;
+      --bg-secondary: #0c0c10;
+      --bg-card: rgba(16, 16, 22, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
       --text-primary: #ffffff;
-      --text-secondary: #8e8ea0;
-      --accent: #ff2a5f;
-      --accent-secondary: #7c3aed;
-      --accent-glow: rgba(255, 42, 95, 0.3);
+      --text-secondary: #8a8a9e;
+      --accent: #ff1e56;
+      --accent-alt: #8b5cf6;
+      --accent-glow: rgba(255, 30, 86, 0.35);
     }
 
     * {
@@ -25,7 +25,7 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-primary);
     }
@@ -34,27 +34,48 @@
       line-height: 1.6;
       overflow-x: hidden;
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(255, 42, 95, 0.12) 0%, transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 30, 86, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
-    /* Sticky Top Navigation */
+    /* Top Announcement Ticker */
+    .top-ticker {
+      background: linear-gradient(90deg, var(--accent), var(--accent-alt), var(--accent));
+      background-size: 200% auto;
+      animation: gradientShift 6s linear infinite;
+      color: #fff;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Glass Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(7, 7, 9, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 5, 7, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-color);
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 1.05rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -62,79 +83,101 @@
 
     .logo {
       font-weight: 900;
-      font-size: 1.35rem;
-      letter-spacing: 0.15em;
+      font-size: 1.45rem;
+      letter-spacing: 0.18em;
       color: var(--text-primary);
       text-decoration: none;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     .logo span {
       color: var(--accent);
-      text-shadow: 0 0 12px var(--accent-glow);
+      text-shadow: 0 0 18px var(--accent-glow);
     }
 
     nav ul {
       list-style: none;
       display: flex;
-      gap: 2rem;
+      gap: 2.25rem;
     }
 
     nav a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      transition: color 0.2s ease;
+      letter-spacing: 0.1em;
+      transition: all 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--accent);
+      color: #fff;
+      text-shadow: 0 0 12px var(--accent-glow);
     }
 
     /* Hero Section */
     .hero {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 6.5rem 1.5rem 4.5rem;
+      padding: 6.5rem 1.5rem 5rem;
       text-align: center;
+      position: relative;
     }
 
     .badge {
-      display: inline-block;
-      padding: 0.4rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.15rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(255, 42, 95, 0.1);
-      border: 1px solid rgba(255, 42, 95, 0.35);
+      color: #ff6b8b;
+      background: rgba(255, 30, 86, 0.1);
+      border: 1px solid rgba(255, 30, 86, 0.4);
       border-radius: 999px;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 0 20px rgba(255, 42, 95, 0.15);
+      margin-bottom: 1.75rem;
+      box-shadow: 0 0 30px rgba(255, 30, 86, 0.2);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-size: clamp(3rem, 8vw, 5.75rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 30%, #9a9ab0 100%);
+      background: linear-gradient(180deg, #ffffff 25%, #7c7c94 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
     }
 
     .hero p {
-      max-width: 580px;
-      margin: 0 auto 2.5rem;
+      max-width: 600px;
+      margin: 0 auto 2.75rem;
       color: var(--text-secondary);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
     }
 
     .hero-btns {
@@ -142,40 +185,67 @@
       gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 4rem;
+      margin-bottom: 4.5rem;
     }
 
     .btn-primary {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent) 0%, #d91b4b 100%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #c81042 100%);
       color: #ffffff;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 0.95rem 2.25rem;
-      border-radius: 8px;
+      padding: 1.05rem 2.4rem;
+      border-radius: 10px;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 6px 25px var(--accent-glow);
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 30px var(--accent-glow);
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 35px rgba(255, 42, 95, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(255, 30, 86, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 1.05rem 2.2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border-color);
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
     }
 
     /* Stats Strip */
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      max-width: 750px;
+      max-width: 780px;
       margin: 0 auto;
-      background: rgba(19, 19, 26, 0.7);
+      background: linear-gradient(180deg, rgba(22, 22, 30, 0.8), rgba(12, 12, 16, 0.9));
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.25rem;
-      backdrop-filter: blur(10px);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
     .stat-item {
@@ -188,161 +258,237 @@
 
     .stat-num {
       display: block;
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       font-weight: 900;
       color: var(--text-primary);
+      letter-spacing: -0.02em;
     }
 
     .stat-label {
-      font-size: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
       color: var(--text-secondary);
     }
 
-    /* Main Content & Numbered Sections */
+    /* Main Layout */
     main {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 1rem 1.5rem 6rem;
     }
 
     .pack-section {
-      padding: 4.5rem 0;
+      padding: 5rem 0;
       border-top: 1px solid var(--border-color);
       scroll-margin-top: 70px;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
     }
 
     .section-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      letter-spacing: 0.15em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       display: block;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
-    .section-header {
-      margin-bottom: 2.5rem;
+    .section-header-row h2 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
     }
 
-    .section-header h2 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    /* Search Input for Audios */
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
     }
 
-    /* Featured Video Card for Shakes */
-    .featured-card {
-      background: var(--bg-card);
+    .search-box input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.5rem;
+      background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 1.5rem;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 15px rgba(255, 30, 86, 0.2);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    /* Featured Shakes Showcase */
+    .featured-card {
+      background: linear-gradient(145deg, rgba(22, 22, 30, 0.9), rgba(12, 12, 16, 0.95));
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 1.75rem;
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 2rem;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 2.25rem;
       align-items: center;
-      transition: border-color 0.25s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.3s ease;
     }
 
     .featured-card:hover {
-      border-color: rgba(255, 42, 95, 0.5);
+      border-color: rgba(255, 30, 86, 0.5);
     }
 
     .video-wrapper {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       background: #000;
       border: 1px solid var(--border-color);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
     }
 
     .video-wrapper video {
       width: 100%;
-      max-height: 360px;
+      max-height: 380px;
       display: block;
       object-fit: cover;
     }
 
     .featured-info h3 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      margin-bottom: 0.75rem;
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 0.5rem 0 0.75rem;
+      letter-spacing: -0.02em;
     }
 
     .featured-info p {
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 1.75rem;
+      font-size: 0.98rem;
+      margin-bottom: 2rem;
     }
 
-    /* Grid Layouts for Audios & Presets */
+    /* Grid & Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.35rem;
     }
 
     .card {
-      background-color: var(--bg-card);
+      background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 14px;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
     }
 
     .card:hover {
-      border-color: rgba(255, 42, 95, 0.5);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-color: rgba(255, 30, 86, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 20px rgba(255, 30, 86, 0.1);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
     }
 
     .item-index {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
     }
 
     .file-tag {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 4px;
-      background: var(--bg-secondary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-secondary);
       border: 1px solid var(--border-color);
+    }
+
+    .audio-visual {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: eqBounce 1.2s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+    .eq-bars span:nth-child(2) { height: 15px; animation-delay: 0.3s; }
+    .eq-bars span:nth-child(3) { height: 10px; animation-delay: 0.5s; }
+    .eq-bars span:nth-child(4) { height: 16px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(5) { height: 7px; animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
     }
 
     .card h3 {
       font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 1rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Preview Box for Presets */
     .preview-box {
       width: 100%;
-      height: 180px;
-      border-radius: 8px;
+      height: 190px;
+      border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
     }
@@ -354,47 +500,44 @@
       display: block;
     }
 
-    /* Audio Player Styling */
     audio {
       width: 100%;
       height: 38px;
-      margin-bottom: 1rem;
-      border-radius: 6px;
+      margin-bottom: 1.1rem;
+      border-radius: 8px;
       filter: invert(92%) hue-rotate(180deg);
     }
 
-    /* Download Button */
     .btn-download {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       width: 100%;
-      padding: 0.7rem 1rem;
-      background-color: var(--bg-secondary);
+      padding: 0.78rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.07em;
       text-decoration: none;
       margin-top: auto;
       transition: all 0.2s ease;
     }
 
     .btn-download:hover {
-      background-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #c81042 100%);
       border-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 4px 15px var(--accent-glow);
+      box-shadow: 0 6px 20px var(--accent-glow);
     }
 
-    /* Footer */
     footer {
       text-align: center;
-      padding: 3rem 1.5rem;
+      padding: 3.5rem 1.5rem;
       border-top: 1px solid var(--border-color);
       color: var(--text-secondary);
       font-size: 0.85rem;
@@ -402,7 +545,7 @@
 
     footer strong {
       color: var(--text-primary);
-      letter-spacing: 0.1em;
+      letter-spacing: 0.14em;
     }
 
     @media (max-width: 768px) {
@@ -420,94 +563,378 @@
 </head>
 <body>
 
-VISIONS.
-• Shakes
-• Audios
-• Presets
-Free Forever — $0
-VISIONS EDITING PACK
-Don't spend money on editing packs. Everything you need is here.
-Explore The Pack
-01
-Shake Pack
+  <div class="top-ticker">
+    100% FREE EDITING VAULT // ZERO PAYWALLS // UPDATED FOR 2026
+  </div>
 
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">VISIONS<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a href="#shakes">Shakes</a></li>
+          <li><a href="#audios">Audios</a></li>
+          <li><a href="#presets">Presets</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-10
-Edit Audios
+  <section class="hero">
+    <div class="badge"><span class="badge-dot"></span> FREE FOREVER — $0</div>
+    <h1>VISIONS EDITING PACK</h1>
+    <p>Stop paying for recycled editing packs. Heavy shakes, viral edit audios, and crisp presets — completely free and ready to drop into your timeline.</p>
+    <div class="hero-btns">
+      <a href="#shakes" class="btn-primary">Explore Shakes</a>
+      <a href="#audios" class="btn-secondary">Browse 14 Audios</a>
+    </div>
 
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-num">01</span>
+        <span class="stat-label">Shake Pack</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">14</span>
+        <span class="stat-label">Edit Audios</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">$0</span>
+        <span class="stat-label">No Paywalls</span>
+      </div>
+    </div>
+  </section>
 
-$0
-Always Free
+  <main>
 
-01 / MOTION
-Shakes
-#001 // .MP4
-Visions Shake Pack
-High-energy camera shakes ready to drop directly onto your clips. Preview the full showcase on the left and download the file below.
-Download Shakes (.MP4)
+    <!-- 01 / SHAKES -->
+    <section id="shakes" class="pack-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag">01 / MOTION</span>
+          <h2>Shakes</h2>
+        </div>
+      </div>
 
-02 / SOUNDTRACK
-Audios
-#001
-.MP3
+      <div class="featured-card">
+        <div class="video-wrapper">
+          <video src="shakes/1210.mp4" controls muted loop></video>
+        </div>
+        <div class="featured-info">
+          <span class="item-index">#001 // .MP4</span>
+          <h3>Visions Shake Pack</h3>
+          <p>Visions shakes, Preview the full showcase and tutorial on the left and download the video directly below.</p>
+          <a href="shakes/1210.mp4" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Shakes (.MP4)
+          </a>
+        </div>
+      </div>
+    </section>
 
-Clique
-Download
-#002
-.MP3
+    <!-- 02 / AUDIOS -->
+    <section id="audios" class="pack-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag">02 / SOUNDTRACK</span>
+          <h2>Audios (14)</h2>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="audioSearch" placeholder="Search tracks..." onkeyup="filterAudios()" />
+        </div>
+      </div>
 
-i don't care if you call me a stalker...
-Download
-#003
-.MP3
+      <div class="grid" id="audioGrid">
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#001</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="already.mp3">already</h3>
+          </div>
+          <audio controls preload="none" src="audios/already.mp3"></audio>
+          <a href="audios/already.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#002</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="clique.mp3">clique</h3>
+          </div>
+          <audio controls preload="none" src="audios/clique.mp3"></audio>
+          <a href="audios/clique.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#003</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="HARDSEQUENCE (Ultra Slowed).mp3">HARDSEQUENCE (Ultra Slowed)</h3>
+          </div>
+          <audio controls preload="none" src="audios/HARDSEQUENCE (Ultra Slowed).mp3"></audio>
+          <a href="audios/HARDSEQUENCE (Ultra Slowed).mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#004</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="i don't care if you call me a stalker 3am i'm outside i'm walking.mp3">i don't care if you call me a stalker...</h3>
+          </div>
+          <audio controls preload="none" src="audios/i don't care if you call me a stalker 3am i'm outside i'm walking.mp3"></audio>
+          <a href="audios/i don't care if you call me a stalker 3am i'm outside i'm walking.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#005</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="i dont want that many friends in the first place.mp3">i dont want that many friends in the first place</h3>
+          </div>
+          <audio controls preload="none" src="audios/i dont want that many friends in the first place.mp3"></audio>
+          <a href="audios/i dont want that many friends in the first place.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#006</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="if u want me to change.mp3">if u want me to change</h3>
+          </div>
+          <audio controls preload="none" src="audios/if u want me to change.mp3"></audio>
+          <a href="audios/if u want me to change.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#007</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="Ken Carson - Freestyle 2 (Official Music Video).mp3">Ken Carson - Freestyle 2</h3>
+          </div>
+          <audio controls preload="none" src="audios/Ken Carson - Freestyle 2 (Official Music Video).mp3"></audio>
+          <a href="audios/Ken Carson - Freestyle 2 (Official Music Video).mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#008</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="Meek mill freestyle remix x Tv girl not allowed extended tiktok version.mp3">Meek mill freestyle remix x Tv girl...</h3>
+          </div>
+          <audio controls preload="none" src="audios/Meek mill freestyle remix x Tv girl not allowed extended tiktok version.mp3"></audio>
+          <a href="audios/Meek mill freestyle remix x Tv girl not allowed extended tiktok version.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#009</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="ouu.mp3">ouu</h3>
+          </div>
+          <audio controls preload="none" src="audios/ouu.mp3"></audio>
+          <a href="audios/ouu.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#010</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="punchmade dev Bet (crashh Mixx).mp3">punchmade dev Bet (crashh Mixx)</h3>
+          </div>
+          <audio controls preload="none" src="audios/punchmade dev Bet (crashh Mixx).mp3"></audio>
+          <a href="audios/punchmade dev Bet (crashh Mixx).mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#011</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="r6 edit potential.mp3">r6 edit potential</h3>
+          </div>
+          <audio controls preload="none" src="audios/r6 edit potential.mp3"></audio>
+          <a href="audios/r6 edit potential.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#012</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="Romantic Homicide (Bass Boosted).mp3">Romantic Homicide (Bass Boosted)</h3>
+          </div>
+          <audio controls preload="none" src="audios/Romantic Homicide (Bass Boosted).mp3"></audio>
+          <a href="audios/Romantic Homicide (Bass Boosted).mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#013</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="tuffassaudio.mp3">tuffassaudio</h3>
+          </div>
+          <audio controls preload="none" src="audios/tuffassaudio.mp3"></audio>
+          <a href="audios/tuffassaudio.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+        <div class="card audio-card">
+          <div class="card-top">
+            <span class="item-index">#014</span>
+            <span class="file-tag">MP3</span>
+          </div>
+          <div class="audio-visual">
+            <div class="eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3 title="Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ.mp3">Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ</h3>
+          </div>
+          <audio controls preload="none" src="audios/Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ.mp3"></audio>
+          <a href="audios/Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ.mp3" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Track
+          </a>
+        </div>
+      </div>
+    </section>
 
-i dont want that many friends in the first place
-Download
-#004
-.MP3
+    <!-- 03 / PRESETS -->
+    <section id="presets" class="pack-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-tag">03 / COLOR GRADING</span>
+          <h2>Presets</h2>
+        </div>
+      </div>
 
-if u want me to change
-Download
-#005
-.MP3
+      <div class="grid">
+        <div class="card">
+          <div class="card-top">
+            <span class="item-index">#001</span>
+            <span class="file-tag">PNG</span>
+          </div>
+          <div class="preview-box">
+            <img src="presets/preset-1.png" alt="Visions CC Preset 01" />
+          </div>
+          <h3 style="margin-bottom: 1rem;">Visions CC Preset 01</h3>
+          <a href="presets/preset-1.png" download class="btn-download">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Preset
+          </a>
+        </div>
+      </div>
+    </section>
 
-Meek mill freestyle remix x Tv girl...
-Download
-#006
-.MP3
+  </main>
 
-ouu
-Download
-#007
-.MP3
+  <footer>
+    <p><strong>VISIONS.</strong> // Always free, zero budget.</p>
+  </footer>
 
-punchmade dev Bet (crashh Mixx)
-Download
-#008
-.MP3
+  <script>
+    function filterAudios() {
+      const input = document.getElementById('audioSearch').value.toLowerCase();
+      const cards = document.querySelectorAll('.audio-card');
+      cards.forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        const fullTitle = card.querySelector('h3').getAttribute('title').toLowerCase();
+        if (title.includes(input) || fullTitle.includes(input)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
 
-r6 edit potential
-Download
-#009
-.MP3
-
-Romantic Homicide (Bass Boosted)
-Download
-#010
-.MP3
-
-Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ
-Download
-
-03 / COLOR GRADING
-Presets
-#001
-.PNG
-
-
-
-
-Visions CC Preset 01
-Download Preset
-
-VISIONS. // Always free, zero budget.
+</body>
+</html>
