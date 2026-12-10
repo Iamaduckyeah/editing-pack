@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHROMA // Free Creator Editing Pack</title>
+  <title>VISIONS // #1 Free Editing Pack</title>
   <style>
     :root {
-      --bg-primary: #0b0b0e;
-      --bg-secondary: #131318;
-      --bg-card: #191921;
-      --border-color: #292936;
-      --text-primary: #f4f4f6;
-      --text-secondary: #9898a6;
-      --accent: #6366f1;
-      --accent-hover: #818cf8;
-      --accent-glow: rgba(99, 102, 241, 0.25);
+      --bg-primary: #070709;
+      --bg-secondary: #0f0f14;
+      --bg-card: #13131a;
+      --border-color: #22222e;
+      --text-primary: #ffffff;
+      --text-secondary: #8e8ea0;
+      --accent: #ff2a5f;
+      --accent-secondary: #7c3aed;
+      --accent-glow: rgba(255, 42, 95, 0.3);
     }
 
     * {
@@ -25,7 +25,7 @@
 
     html {
       scroll-behavior: smooth;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-primary);
     }
@@ -33,6 +33,11 @@
     body {
       line-height: 1.6;
       overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(255, 42, 95, 0.12) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
     }
 
     /* Sticky Top Navigation */
@@ -40,9 +45,9 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(11, 11, 14, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(7, 7, 9, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-color);
     }
 
@@ -56,15 +61,17 @@
     }
 
     .logo {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.1em;
+      font-weight: 900;
+      font-size: 1.35rem;
+      letter-spacing: 0.15em;
       color: var(--text-primary);
       text-decoration: none;
+      text-transform: uppercase;
     }
 
     .logo span {
       color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
     }
 
     nav ul {
@@ -76,116 +83,206 @@
     nav a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       transition: color 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--text-primary);
+      color: var(--accent);
     }
 
     /* Hero Section */
     .hero {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 6rem 1.5rem 5rem;
+      padding: 6.5rem 1.5rem 4.5rem;
       text-align: center;
-      border-bottom: 1px solid var(--border-color);
     }
 
     .badge {
       display: inline-block;
-      padding: 0.35rem 0.85rem;
+      padding: 0.4rem 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-hover);
-      background: rgba(99, 102, 241, 0.12);
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: var(--accent);
+      background: rgba(255, 42, 95, 0.1);
+      border: 1px solid rgba(255, 42, 95, 0.35);
       border-radius: 999px;
       margin-bottom: 1.5rem;
+      box-shadow: 0 0 20px rgba(255, 42, 95, 0.15);
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
       margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 30%, #9a9ab0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 580px;
       margin: 0 auto 2.5rem;
       color: var(--text-secondary);
-      font-size: 1.125rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
     }
 
     .btn-primary {
       display: inline-block;
-      background-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent) 0%, #d91b4b 100%);
       color: #ffffff;
-      font-weight: 600;
-      padding: 0.9rem 2rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.95rem 2.25rem;
       border-radius: 8px;
       text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 25px var(--accent-glow);
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
       transform: translateY(-2px);
+      box-shadow: 0 10px 35px rgba(255, 42, 95, 0.5);
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 750px;
+      margin: 0 auto;
+      background: rgba(19, 19, 26, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.25rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item {
+      border-right: 1px solid var(--border-color);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-secondary);
     }
 
     /* Main Content & Numbered Sections */
     main {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 6rem;
+      padding: 1rem 1.5rem 6rem;
     }
 
     .pack-section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--border-color);
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border-color);
       scroll-margin-top: 70px;
     }
 
-    .pack-section:last-child {
-      border-bottom: none;
+    .section-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
     }
 
     .section-header {
-      display: flex;
-      align-items: baseline;
-      gap: 1rem;
       margin-bottom: 2.5rem;
     }
 
-    .section-number {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--accent);
+    .section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Featured Video Card for Shakes */
+    .featured-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      transition: border-color 0.25s ease;
     }
 
-    .section-header h2 {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .featured-card:hover {
+      border-color: rgba(255, 42, 95, 0.5);
     }
 
-    /* Grid Layouts */
+    .video-wrapper {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border-color);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      max-height: 360px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .featured-info h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-info p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Grid Layouts for Audios & Presets */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
@@ -196,39 +293,50 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .card:hover {
-      border-color: #3f3f52;
+      border-color: rgba(255, 42, 95, 0.5);
       transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .item-index {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.8rem;
-      color: var(--text-secondary);
+      font-weight: 700;
+      color: var(--accent);
     }
 
     .file-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.7rem;
       font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 4px;
       background: var(--bg-secondary);
       color: var(--text-secondary);
       border: 1px solid var(--border-color);
     }
 
-    /* Image / Video Previews */
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Preview Box for Presets */
     .preview-box {
       width: 100%;
       height: 180px;
@@ -237,37 +345,22 @@
       margin-bottom: 1rem;
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .preview-box img,
-    .preview-box video {
+    .preview-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .card p {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      margin-bottom: 1.25rem;
-    }
-
     /* Audio Player Styling */
     audio {
       width: 100%;
       height: 38px;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
       border-radius: 6px;
-      filter: invert(90%) hue-rotate(180deg);
+      filter: invert(92%) hue-rotate(180deg);
     }
 
     /* Download Button */
@@ -277,13 +370,15 @@
       justify-content: center;
       gap: 0.5rem;
       width: 100%;
-      padding: 0.65rem 1rem;
+      padding: 0.7rem 1rem;
       background-color: var(--bg-secondary);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      font-size: 0.875rem;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       text-decoration: none;
       margin-top: auto;
       transition: all 0.2s ease;
@@ -293,115 +388,118 @@
       background-color: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
+      box-shadow: 0 4px 15px var(--accent-glow);
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 2.5rem 1.5rem;
+      padding: 3rem 1.5rem;
       border-top: 1px solid var(--border-color);
       color: var(--text-secondary);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
     }
 
-    @media (max-width: 640px) {
+    footer strong {
+      color: var(--text-primary);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
       nav ul {
-        gap: 1rem;
+        gap: 1.25rem;
       }
       .hero {
-        padding: 4rem 1.25rem 3.5rem;
+        padding: 4.5rem 1.25rem 3.5rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Sticky Top Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">CHROMA<span>//</span></a>
-      <nav>
-        <ul>
-          <li><a href="#shakes">Shakes</a></li>
-          <li><a href="#audios">Audios</a></li>
-          <li><a href="#presets">Presets</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+VISIONS.
+• Shakes
+• Audios
+• Presets
+Free Forever — $0
+VISIONS EDITING PACK
+Don't spend money on editing packs. Everything you need is here.
+Explore The Pack
+01
+Shake Pack
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <span class="badge">Free Forever — $0</span>
-    <h1>CREATOR EDITING PACK</h1>
-    <p>No paywalls. Just shakes, audios, and presets ready to drop straight into your edits.</p>
-    <a href="#shakes" class="btn-primary">Explore the Pack</a>
-  </section>
 
-  <!-- Main Content -->
-  <main>
+10
+Edit Audios
 
-    <!-- 01 / SHAKES (Linked to your shakes/1210.mp4) -->
-    <section id="shakes" class="pack-section">
-      <div class="section-header">
-        <span class="section-number">01</span>
-        <h2>Shakes</h2>
-      </div>
 
-      <div class="grid">
-        <div class="card">
-          <div class="card-top">
-            <span class="item-index">#001</span>
-            <span class="file-tag">.MP4</span>
-          </div>
-          <div class="preview-box">
-            <video src="shakes/1210.mp4" controls muted loop></video>
-          </div>
-          <h3>Shake Pack Preview</h3>
-          <p>Preview of the shake presets included in this pack.</p>
-          <a href="shakes/1210.mp4" download class="btn-download">Download Shake (.MP4)</a>
-        </div>
-      </div>
-    </section>
+$0
+Always Free
 
-    <!-- 02 / AUDIOS (Linked to your audios folder) -->
-    <section id="audios" class="pack-section">
-      <div class="section-header">
-        <span class="section-number">02</span>
-        <h2>Audios</h2>
-      </div>
+01 / MOTION
+Shakes
+#001 // .MP4
+Visions Shake Pack
+High-energy camera shakes ready to drop directly onto your clips. Preview the full showcase on the left and download the file below.
+Download Shakes (.MP4)
 
-      <div class="grid">
-        <!-- Track 1: clique.mp3 -->
-        <div class="card">
-          <div class="card-top">
-            <span class="item-index">#001</span>
-            <span class="file-tag">.MP3</span>
-          </div>
-          <h3>Clique</h3>
-          <p>Edit audio track.</p>
-          <audio controls src="audios/clique.mp3"></audio>
-          <a href="audios/clique.mp3" download class="btn-download">Download Audio</a>
-        </div>
+02 / SOUNDTRACK
+Audios
+#001
+.MP3
 
-        <!-- Track 2: r6 edit potential.mp3 -->
-        <div class="card">
-          <div class="card-top">
-            <span class="item-index">#002</span>
-            <span class="file-tag">.MP3</span>
-          </div>
-          <h3>R6 Edit Potential</h3>
-          <p>Edit audio track.</p>
-          <audio controls src="audios/r6 edit potential.mp3"></audio>
-          <a href="audios/r6 edit potential.mp3" download class="btn-download">Download Audio</a>
-        </div>
+Clique
+Download
+#002
+.MP3
 
-        <!-- Copy and paste any card block above to add your remaining tracks! -->
-      </div>
-    </section>
+i don't care if you call me a stalker...
+Download
+#003
+.MP3
 
-    <!-- 03 / PRESETS (Ready for when you add images to your presets folder) -->
-03
+i dont want that many friends in the first place
+Download
+#004
+.MP3
+
+if u want me to change
+Download
+#005
+.MP3
+
+Meek mill freestyle remix x Tv girl...
+Download
+#006
+.MP3
+
+ouu
+Download
+#007
+.MP3
+
+punchmade dev Bet (crashh Mixx)
+Download
+#008
+.MP3
+
+r6 edit potential
+Download
+#009
+.MP3
+
+Romantic Homicide (Bass Boosted)
+Download
+#010
+.MP3
+
+Фруктовый 1.0 — ЭЛЕВЕН ЭЙТ
+Download
+
+03 / COLOR GRADING
 Presets
 #001
 .PNG
@@ -409,8 +507,7 @@ Presets
 
 
 
-Color Grading Preset 01
-Drop a screenshot named preset-1.png into your presets folder.
+Visions CC Preset 01
 Download Preset
 
-CHROMA // Always free, zero budget.
+VISIONS. // Always free, zero budget.
